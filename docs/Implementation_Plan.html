@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>POS System Reengineering - Implementation Plan</title>
+    <style>
+        body {
+            font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 1in;
+            color: #333;
+        }
+        h1 {
+            font-size: 24pt;
+            color: #1a365d;
+            text-align: center;
+            border-bottom: 3px solid #2c5282;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 18pt;
+            color: #2c5282;
+            border-bottom: 2px solid #4299e1;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        h3 {
+            font-size: 14pt;
+            color: #2b6cb0;
+            margin-top: 20px;
+        }
+        h4 {
+            font-size: 12pt;
+            color: #3182ce;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 11pt;
+        }
+        th, td {
+            border: 1px solid #a0aec0;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #edf2f7;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10pt;
+        }
+        pre {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 10pt;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+        .diagram {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .diagram img {
+            max-width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .caption {
+            font-style: italic;
+            color: #718096;
+            text-align: center;
+            margin-top: 8px;
+        }
+        .highlight {
+            background-color: #fef3c7;
+            padding: 2px 4px;
+        }
+        .section {
+            page-break-inside: avoid;
+        }
+        .title-page {
+            text-align: center;
+            padding: 100px 0;
+        }
+        .title-page h1 {
+            font-size: 32pt;
+            border: none;
+        }
+        .title-page p {
+            font-size: 14pt;
+            color: #4a5568;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 14px;
+            background: #2b6cb0;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        .print-btn:hover {
+            background: #2c5282;
+        }
+        @media print {
+            .print-btn { display: none; }
+            body { padding: 0.5in; }
+        }
+    </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Save/Print as PDF</button>
+
+<div class="title-page">
+    <h1>POS System Reengineering</h1>
+    <h2 style="border:none; color:#4a5568;">Implementation Plan & Technical Report</h2>
+    <p><strong>Project:</strong> Software Reengineering of Legacy POS System</p>
+    <p><strong>Original System:</strong> Java Swing Desktop Application</p>
+    <p><strong>Target System:</strong> Modern Web-Based Application</p>
+    <p><strong>Technology Stack:</strong> Node.js + Express + React + MongoDB</p>
+    <p><strong>Date:</strong> December 2024</p>
+    <p><strong>Team:</strong> Huzaifa Khan (22I-2699), Abdul Ahad (22I-2721), Hamza Farooqi (22I-2615)</p>
+</div>
+
+<div style="page-break-after: always;"></div>
+
+<h1>Table of Contents</h1>
+<ol>
+    <li>Executive Summary</li>
+    <li>Phase 1: Inventory Analysis</li>
+    <li>Phase 2: Document Restructuring</li>
+    <li>Phase 3: Reverse Engineering</li>
+    <li>Phase 4: Code Restructuring</li>
+    <li>Phase 5: Data Restructuring</li>
+    <li>Phase 6: Forward Engineering</li>
+    <li>Documentation Coverage</li>
+    <li>Technology Justification</li>
+    <li>Team Composition & Work Distribution</li>
+    <li>Deployment Instructions</li>
+</ol>
+
+<div style="page-break-after: always;"></div>
+
+<h2>1. Executive Summary</h2>
+
+<p>This document presents a comprehensive reengineering of a legacy Point-of-Sale (POS) system, originally developed as a Java Swing desktop application with plain text file storage. The project follows the complete Software Reengineering Process Model through all six phases.</p>
+
+<h3>Project Objectives</h3>
+<ul>
+    <li>Transform desktop application to modern web-based system</li>
+    <li>Migrate data from .txt files to MongoDB database</li>
+    <li>Improve architecture with clear separation of concerns</li>
+    <li>Implement secure authentication with password hashing</li>
+    <li>Apply refactoring patterns to improve maintainability</li>
+</ul>
+
+<h3>Key Achievements</h3>
+<table>
+    <tr><th>Metric</th><th>Legacy</th><th>Reengineered</th></tr>
+    <tr><td>Platform</td><td>Desktop (Java Swing)</td><td>Web (React + Node.js)</td></tr>
+    <tr><td>Data Storage</td><td>8 .txt files</td><td>MongoDB (7 collections)</td></tr>
+    <tr><td>Authentication</td><td>Plaintext passwords</td><td>bcrypt + JWT</td></tr>
+    <tr><td>Architecture</td><td>Monolithic</td><td>Layered/RESTful</td></tr>
+    <tr><td>Code Smells Fixed</td><td>-</td><td>9 refactorings applied</td></tr>
+</table>
+
+<div style="page-break-after: always;"></div>
+
+<h2>2. Phase 1: Inventory Analysis</h2>
+
+<h3>2.1 Source Code Assets</h3>
+<p>The legacy system consists of 18 Java source files organized in a flat structure:</p>
+
+<table>
+    <tr><th>File</th><th>Classification</th><th>Purpose</th></tr>
+    <tr><td>Register.java</td><td>Active</td><td>Entry point - main() method</td></tr>
+    <tr><td>Login_Interface.java</td><td>Reusable Logic</td><td>Authentication UI</td></tr>
+    <tr><td>POSSystem.java</td><td>Active</td><td>Core system, employee auth, session management</td></tr>
+    <tr><td>PointOfSale.java</td><td>Reusable Logic</td><td>Abstract base class for transactions</td></tr>
+    <tr><td>POS.java</td><td>Active</td><td>Sale transaction processing</td></tr>
+    <tr><td>POR.java</td><td>Active</td><td>Rental transaction processing</td></tr>
+    <tr><td>POH.java</td><td>Active</td><td>Returns/Handle transaction processing</td></tr>
+    <tr><td>Inventory.java</td><td>Reusable Logic</td><td>Singleton inventory manager</td></tr>
+    <tr><td>Employee.java</td><td>Reusable Structure</td><td>Employee entity model</td></tr>
+    <tr><td>Item.java</td><td>Reusable Structure</td><td>Item entity model</td></tr>
+    <tr><td>ReturnItem.java</td><td>Reusable Structure</td><td>Return item entity model</td></tr>
+    <tr><td>EmployeeManagement.java</td><td>Reusable Logic</td><td>CRUD operations for employees</td></tr>
+    <tr><td>Management.java</td><td>Active</td><td>User/Rental database operations</td></tr>
+    <tr><td>Admin_Interface.java</td><td>Obsolete UI</td><td>Swing-based admin panel</td></tr>
+    <tr><td>Cashier_Interface.java</td><td>Obsolete UI</td><td>Swing-based cashier panel</td></tr>
+    <tr><td>Transaction_Interface.java</td><td>Obsolete UI</td><td>Swing transaction view</td></tr>
+    <tr><td>Payment_Interface.java</td><td>Obsolete UI</td><td>Swing payment processing</td></tr>
+    <tr><td>EnterItem_Interface.java</td><td>Obsolete UI</td><td>Swing item entry</td></tr>
+</table>
+
+<h3>2.2 Data Files</h3>
+<table>
+    <tr><th>File</th><th>Format</th><th>Purpose</th></tr>
+    <tr><td>employeeDatabase.txt</td><td>id position firstName lastName password</td><td>Employee credentials</td></tr>
+    <tr><td>itemDatabase.txt</td><td>id name price quantity</td><td>Inventory items for sale</td></tr>
+    <tr><td>rentalDatabase.txt</td><td>id name price quantity</td><td>Rental items</td></tr>
+    <tr><td>userDatabase.txt</td><td>phoneNumber [itemId,date,returned]...</td><td>Customer rental history</td></tr>
+    <tr><td>couponNumber.txt</td><td>couponCode (per line)</td><td>Valid coupon codes</td></tr>
+    <tr><td>employeeLogfile.txt</td><td>Free-form log entries</td><td>Login/logout logs</td></tr>
+    <tr><td>saleInvoiceRecord.txt</td><td>Transaction records</td><td>Sales history</td></tr>
+    <tr><td>returnSale.txt</td><td>Transaction records</td><td>Return records</td></tr>
+</table>
+
+<h3>2.3 Dependency Map</h3>
+<div class="diagram">
+    <img src="dependency_diagram.png" alt="Legacy System Dependencies" />
+    <p class="caption">Figure 1: Legacy System Class Dependencies</p>
+</div>
+
+<div style="page-break-after: always;"></div>
+
+<h2>3. Phase 2: Document Restructuring</h2>
+
+<h3>3.1 System Overview</h3>
+<ul>
+    <li><strong>Type:</strong> Desktop Java Swing Application</li>
+    <li><strong>Entry Point:</strong> Register.java → Login_Interface</li>
+    <li><strong>User Roles:</strong> Admin (role=2), Cashier (role=1)</li>
+    <li><strong>Operations:</strong> Sale, Rental, Returns</li>
+</ul>
+
+<h3>3.2 Legacy System Architecture</h3>
+<div class="diagram">
+    <img src="legacy_architecture.png" alt="Legacy System Architecture" />
+    <p class="caption">Figure 2: Legacy System Architecture</p>
+</div>
+
+<h3>3.3 Identified Limitations</h3>
+<ol>
+    <li><strong>No data integrity</strong> - Plain text files, no transactions, no referential integrity</li>
+    <li><strong>Security vulnerabilities</strong> - Plaintext passwords, no encryption</li>
+    <li><strong>No concurrent access handling</strong> - File locks will cause issues</li>
+    <li><strong>Tight UI/Logic coupling</strong> - Business logic embedded in Swing event handlers</li>
+    <li><strong>No API layer</strong> - Cannot integrate with other systems</li>
+    <li><strong>Code duplication</strong> - deleteTempItem() repeated in POS, POR, POH</li>
+    <li><strong>Magic numbers</strong> - Tax rate (1.06), discount (0.90f) hardcoded</li>
+    <li><strong>No input validation</strong> - Parsing exceptions not handled gracefully</li>
+</ol>
+
+<div style="page-break-after: always;"></div>
+
+<h2>4. Phase 3: Reverse Engineering</h2>
+
+<h3>4.1 Code Smells Identified</h3>
+<table>
+    <tr><th>Smell</th><th>Location</th><th>Description</th></tr>
+    <tr><td>God Class</td><td>Management.java</td><td>387 lines, handles users, rentals, date calculations</td></tr>
+    <tr><td>Duplicate Code</td><td>POS/POR/POH.java</td><td>deleteTempItem() nearly identical in 3 classes</td></tr>
+    <tr><td>Primitive Obsession</td><td>Management.java</td><td>Phone numbers as long, dates as strings</td></tr>
+    <tr><td>Feature Envy</td><td>Payment_Interface.java</td><td>Contains business logic for transaction classes</td></tr>
+    <tr><td>Long Method</td><td>Management.updateRentalStatus()</td><td>100+ lines with nested loops</td></tr>
+    <tr><td>Magic Numbers</td><td>PointOfSale.java</td><td>tax=1.06, discount=0.90f</td></tr>
+    <tr><td>Hardcoded Paths</td><td>Multiple files</td><td>"Database/..." paths throughout</td></tr>
+    <tr><td>No Encapsulation</td><td>Employee.java</td><td>Package-private getters</td></tr>
+</table>
+
+<h3>4.2 Data Smells Identified</h3>
+<table>
+    <tr><th>Smell</th><th>Location</th><th>Description</th></tr>
+    <tr><td>Denormalization</td><td>userDatabase.txt</td><td>Rental history embedded in user record</td></tr>
+    <tr><td>No Primary Keys</td><td>All files</td><td>Numeric IDs not enforced unique</td></tr>
+    <tr><td>Inconsistent Formats</td><td>itemDatabase.txt</td><td>Corrupted entries visible</td></tr>
+    <tr><td>No Referential Integrity</td><td>All files</td><td>Deleted items referenced in history</td></tr>
+    <tr><td>Plain Text Passwords</td><td>employeeDatabase.txt</td><td>Critical security vulnerability</td></tr>
+</table>
+
+<div style="page-break-after: always;"></div>
+
+<h2>5. Phase 4: Code Restructuring</h2>
+
+<h3>5.1 Team Member 1: Authentication & Employee Module</h3>
+
+<h4>Refactoring 1.1: Extract Password Hashing</h4>
+<p><strong>Before (Employee.java):</strong></p>
+<pre>
+private String password;
+String getPassword() {return password;}
+void setPassword(String password){this.password = password;}
+</pre>
+
+<p><strong>After (Employee.js with bcrypt):</strong></p>
+<pre>
+const bcrypt = require('bcryptjs');
+
+employeeSchema.pre('save', async function(next) {
+    if (!this.isModified('password')) return next();
+    this.password = await bcrypt.hash(this.password, 10);
+    next();
+});
+
+employeeSchema.methods.comparePassword = async function(candidatePassword) {
+    return await bcrypt.compare(candidatePassword, this.password);
+};
+</pre>
+<p><strong>Impact:</strong> Security improvement - passwords never stored in plaintext</p>
+
+<hr />
+
+<h4>Refactoring 1.2: Extract Configuration Constants</h4>
+<p><strong>Before (scattered across files):</strong></p>
+<pre>
+public double tax=1.06;
+private static float discount = 0.90f;
+</pre>
+
+<p><strong>After (config/constants.js):</strong></p>
+<pre>
+module.exports = {
+    TAX_RATES: { PA: 0.06, NJ: 0.07, NY: 0.04, DEFAULT: 0.06 },
+    DISCOUNT_RATE: 0.10,
+    RENTAL_PERIOD_DAYS: 14,
+    LATE_FEE_PERCENTAGE: 0.10,
+    ROLES: { ADMIN: 'Admin', CASHIER: 'Cashier' }
+};
+</pre>
+<p><strong>Impact:</strong> Maintainability - single source of truth for business rules</p>
+
+<hr />
+
+<h4>Refactoring 1.3: Repository Pattern for Employees</h4>
+<p><strong>Before (EmployeeManagement.java):</strong></p>
+<pre>
+FileReader fileR = new FileReader(employeeDatabase);
+BufferedReader textReader = new BufferedReader(fileR);
+while ((line = textReader.readLine()) != null) {
+    lineSort = line.split(" ");
+    // manual parsing...
+}
+</pre>
+
+<p><strong>After (employeeService.js):</strong></p>
+<pre>
+class EmployeeService {
+    static async getAll() {
+        return await Employee.find().select('-password');
+    }
+    static async create(employeeData, createdBy = null) {
+        const employee = await Employee.create({...});
+        await AuditLog.create({action: 'employee_add', ...});
+        return employee;
+    }
+}
+</pre>
+<p><strong>Impact:</strong> Separation of concerns - data access isolated from business logic</p>
+
+<div style="page-break-after: always;"></div>
+
+<h3>5.2 Team Member 2: Transaction Processing Module</h3>
+
+<h4>Refactoring 2.1: Template Method for Transactions</h4>
+<p><strong>Before (duplicated in POS.java, POR.java, POH.java):</strong></p>
+<pre>
+public void deleteTempItem(int id){
+    // 40+ lines of identical file manipulation in each class
+}
+</pre>
+
+<p><strong>After (transactionService.js):</strong></p>
+<pre>
+class TransactionService {
+    static async removeItem(transactionId, itemId) {
+        const transaction = await Transaction.findById(transactionId);
+        transaction.items = transaction.items.filter(i => i.itemId !== itemId);
+        await transaction.save();
+        return transaction;
+    }
+}
+</pre>
+<p><strong>Impact:</strong> DRY principle - eliminated 80+ duplicate lines across 3 classes</p>
+
+<hr />
+
+<h4>Refactoring 2.2: Strategy Pattern for Transaction Types</h4>
+<p><strong>Before (Transaction_Interface.java):</strong></p>
+<pre>
+if (operation.equals("Sale")) {
+    transaction = new POS();
+    databaseFile = "Database/itemDatabase.txt";
+}
+if (operation.equals("Rental")) {
+    transaction = new POR(phoneNum);
+    databaseFile = "Database/rentalDatabase.txt";
+}
+</pre>
+
+<p><strong>After (unified Transaction model):</strong></p>
+<pre>
+const transactionSchema = new mongoose.Schema({
+    transactionType: {
+        type: String,
+        enum: ['sale', 'rental', 'return']
+    },
+    // ... common fields for all types
+});
+</pre>
+<p><strong>Impact:</strong> Open/Closed principle - new transaction types without modifying existing code</p>
+
+<hr />
+
+<h4>Refactoring 2.3: Dependency Injection for Inventory</h4>
+<p><strong>Before (Inventory.java Singleton):</strong></p>
+<pre>
+private static Inventory uniqueInstance = null;
+public static synchronized Inventory getInstance() {
+    if (uniqueInstance == null)
+        uniqueInstance = new Inventory();
+    return uniqueInstance;
+}
+</pre>
+
+<p><strong>After (inventoryService.js):</strong></p>
+<pre>
+class InventoryService {
+    static async updateStock(itemId, quantity, operation = 'subtract') {
+        const item = await Item.findOne({ itemId });
+        await item.updateStock(quantity, operation);
+        return item;
+    }
+}
+</pre>
+<p><strong>Impact:</strong> Testability - service can be mocked for unit testing</p>
+
+<div style="page-break-after: always;"></div>
+
+<h3>5.3 Team Member 3: Customer & Rental Module</h3>
+
+<h4>Refactoring 3.1: Extract Date Utilities</h4>
+<p><strong>Before (Management.java - daysBetween() method):</strong></p>
+<pre>
+private static int daysBetween(Calendar day1){
+    Calendar day2 = Calendar.getInstance();
+    // 30 lines of complex date math
+}
+</pre>
+
+<p><strong>After (Rental model methods):</strong></p>
+<pre>
+rentalSchema.methods.calculateDaysLate = function() {
+    const now = new Date();
+    const dueDate = new Date(this.dueDate);
+    const diffTime = now - dueDate;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return Math.max(0, diffDays);
+};
+</pre>
+<p><strong>Impact:</strong> Readability and correctness - cleaner date handling</p>
+
+<hr />
+
+<h4>Refactoring 3.2: Normalize Customer Data</h4>
+<p><strong>Before (userDatabase.txt):</strong></p>
+<pre>
+6104567890 1022,06/15/24,false 1023,06/15/24,true
+</pre>
+
+<p><strong>After (Normalized collections):</strong></p>
+<pre>
+// customers collection
+{ _id, phoneNumber, createdAt }
+
+// rentals collection  
+{ _id, customer, item, rentedAt, dueDate, returnedAt, isReturned }
+</pre>
+<p><strong>Impact:</strong> Data integrity - proper relational structure with references</p>
+
+<hr />
+
+<h4>Refactoring 3.3: Extract Validation Service</h4>
+<p><strong>Before (scattered in UI classes):</strong></p>
+<pre>
+while ((phoneNum = Long.parseLong(phone)) > 9999999999l || (phoneNum < 1000000000l)) {
+    JOptionPane.showMessageDialog(null, "Invalid phone number");
+}
+</pre>
+
+<p><strong>After (validationMiddleware.js):</strong></p>
+<pre>
+const validatePhone = [
+    body('phoneNumber')
+        .matches(/^\d{10}$/)
+        .withMessage('Phone number must be exactly 10 digits'),
+    handleValidationErrors
+];
+</pre>
+<p><strong>Impact:</strong> Consistency - validation logic reused across all input points</p>
+
+<div style="page-break-after: always;"></div>
+
+<h2>6. Phase 5: Data Restructuring</h2>
+
+<h3>6.1 Database Schema Design</h3>
+<div class="diagram">
+    <img src="database_schema.png" alt="MongoDB Database Schema" />
+    <p class="caption">Figure 3: MongoDB Database Schema (ERD)</p>
+</div>
+
+<h3>6.2 Collection Definitions</h3>
+
+<h4>employees</h4>
+<pre>
+{
+    _id: ObjectId,
+    username: String (unique),
+    name: String,
+    position: String (enum: 'Admin', 'Cashier'),
+    password: String (bcrypt hash),
+    createdAt: Date
+}
+</pre>
+
+<h4>items</h4>
+<pre>
+{
+    _id: ObjectId,
+    itemId: Number (unique),
+    name: String,
+    price: Number,
+    quantity: Number,
+    itemType: String (enum: 'sale', 'rental'),
+    createdAt: Date
+}
+</pre>
+
+<h4>customers</h4>
+<pre>
+{
+    _id: ObjectId,
+    phoneNumber: String (unique, 10 digits),
+    createdAt: Date
+}
+</pre>
+
+<h4>transactions</h4>
+<pre>
+{
+    _id: ObjectId,
+    transactionType: String (enum: 'sale', 'rental', 'return'),
+    customer: ObjectId (ref: Customer),
+    employee: ObjectId (ref: Employee),
+    items: [{
+        item: ObjectId (ref: Item),
+        itemId: Number,
+        name: String,
+        quantity: Number,
+        unitPrice: Number,
+        subtotal: Number
+    }],
+    subtotal: Number,
+    tax: Number,
+    discount: Number,
+    total: Number,
+    paymentMethod: String,
+    status: String,
+    createdAt: Date
+}
+</pre>
+
+<h4>rentals</h4>
+<pre>
+{
+    _id: ObjectId,
+    transaction: ObjectId (ref: Transaction),
+    customer: ObjectId (ref: Customer),
+    item: ObjectId (ref: Item),
+    itemId: Number,
+    quantity: Number,
+    rentedAt: Date,
+    dueDate: Date,
+    returnedAt: Date,
+    lateFee: Number,
+    isReturned: Boolean
+}
+</pre>
+
+<h4>coupons</h4>
+<pre>
+{
+    _id: ObjectId,
+    code: String (unique),
+    discountPercent: Number,
+    isActive: Boolean,
+    usageCount: Number
+}
+</pre>
+
+<h4>auditlogs</h4>
+<pre>
+{
+    _id: ObjectId,
+    employee: ObjectId (ref: Employee),
+    action: String,
+    details: Object,
+    createdAt: Date
+}
+</pre>
+
+<h3>6.3 Data Migration</h3>
+<p>A migration script (<code>seeds/seedData.js</code>) reads legacy .txt files and populates MongoDB:</p>
+<ol>
+    <li>Parse employeeDatabase.txt → hash passwords → insert to employees collection</li>
+    <li>Parse itemDatabase.txt → insert to items collection (type: 'sale')</li>
+    <li>Parse rentalDatabase.txt → insert to items collection (type: 'rental')</li>
+    <li>Parse userDatabase.txt → extract phone numbers → insert to customers collection</li>
+    <li>Parse couponNumber.txt → insert to coupons collection</li>
+</ol>
+
+<div style="page-break-after: always;"></div>
+
+<h2>7. Phase 6: Forward Engineering</h2>
+
+<h3>7.1 Reengineered System Architecture</h3>
+<div class="diagram">
+    <img src="new_architecture.png" alt="Reengineered System Architecture" />
+    <p class="caption">Figure 4: Reengineered Web-Based System Architecture</p>
+</div>
+
+<h3>7.2 Project Structure</h3>
+<pre>
+pos-system/
+├── server/                     # Express.js backend
+│   ├── config/
+│   │   ├── constants.js        # Business rule configuration
+│   │   └── database.js         # MongoDB connection
+│   ├── middleware/
+│   │   ├── authMiddleware.js   # JWT verification
+│   │   └── validationMiddleware.js
+│   ├── models/
+│   │   ├── Employee.js, Item.js, Customer.js
+│   │   ├── Transaction.js, Rental.js
+│   │   ├── Coupon.js, AuditLog.js
+│   │   └── index.js
+│   ├── routes/
+│   │   ├── authRoutes.js, employeeRoutes.js
+│   │   ├── inventoryRoutes.js, transactionRoutes.js
+│   │   └── customerRoutes.js
+│   ├── services/
+│   │   ├── authService.js, employeeService.js
+│   │   ├── inventoryService.js, transactionService.js
+│   │   └── customerService.js
+│   ├── seeds/
+│   │   └── seedData.js         # Data migration script
+│   ├── server.js               # Entry point
+│   ├── package.json
+│   └── .env
+├── client/                     # React frontend
+│   ├── public/
+│   │   └── index.html
+│   ├── src/
+│   │   ├── context/
+│   │   │   └── AuthContext.js
+│   │   ├── pages/
+│   │   │   ├── Login.js, Login.css
+│   │   │   ├── Admin.js, Admin.css
+│   │   │   ├── Cashier.js, Cashier.css
+│   │   │   └── Transaction.js, Transaction.css
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   ├── App.js
+│   │   ├── index.js
+│   │   └── index.css
+│   └── package.json
+├── docs/                       # Documentation
+│   └── diagrams
+└── README.md
+</pre>
+
+<h3>7.3 API Endpoints</h3>
+<table>
+    <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+    <tr><td>POST</td><td>/api/auth/login</td><td>User login</td></tr>
+    <tr><td>POST</td><td>/api/auth/logout</td><td>User logout</td></tr>
+    <tr><td>GET</td><td>/api/employees</td><td>List all employees</td></tr>
+    <tr><td>POST</td><td>/api/employees</td><td>Create employee (Admin)</td></tr>
+    <tr><td>PUT</td><td>/api/employees/:username</td><td>Update employee (Admin)</td></tr>
+    <tr><td>DELETE</td><td>/api/employees/:username</td><td>Delete employee (Admin)</td></tr>
+    <tr><td>GET</td><td>/api/inventory</td><td>List all items</td></tr>
+    <tr><td>GET</td><td>/api/inventory/sale</td><td>Sale items only</td></tr>
+    <tr><td>GET</td><td>/api/inventory/rental</td><td>Rental items only</td></tr>
+    <tr><td>POST</td><td>/api/transactions</td><td>Create transaction</td></tr>
+    <tr><td>POST</td><td>/api/transactions/:id/items</td><td>Add item to cart</td></tr>
+    <tr><td>DELETE</td><td>/api/transactions/:id/items/:itemId</td><td>Remove item from cart</td></tr>
+    <tr><td>POST</td><td>/api/transactions/:id/coupon</td><td>Apply coupon</td></tr>
+    <tr><td>POST</td><td>/api/transactions/:id/complete</td><td>Complete payment</td></tr>
+    <tr><td>POST</td><td>/api/customers</td><td>Create/get customer</td></tr>
+    <tr><td>GET</td><td>/api/customers/:phone/rentals</td><td>Get active rentals</td></tr>
+    <tr><td>POST</td><td>/api/customers/return</td><td>Process returns</td></tr>
+</table>
+
+<div style="page-break-after: always;"></div>
+
+<h2>8. Documentation Coverage</h2>
+
+<h3>A. Legacy System Documentation (Reverse Engineered)</h3>
+<ul>
+    <li><strong>System overview & module inventory:</strong> Listed in Phase 1 tables; Java Swing UI and core transaction classes identified.</li>
+    <li><strong>Architecture and class diagrams:</strong> Extracted diagrams in <code>docs/legacy_architecture.png</code> and <code>docs/dependency_diagram.png</code>.</li>
+    <li><strong>Code/data smells:</strong> Plaintext passwords, duplicated transaction logic (POS/POR/POH), singleton inventory, tight coupling to .txt files.</li>
+    <li><strong>Limitations:</strong> No authentication security, no ACID storage, manual inventory sync, no audit trail beyond flat logs.</li>
+</ul>
+
+<h3>B. Reengineered System Documentation (Forward Engineered)</h3>
+<ul>
+    <li><strong>Updated architecture/design diagrams:</strong> See <code>docs/new_architecture.png</code> and <code>docs/database_schema.png</code>.</li>
+    <li><strong>Refactored modules/data structures:</strong> Express routes + services + Mongoose models replace Swing/UI-bound logic; MongoDB collections replace txt files.</li>
+    <li><strong>Database schema & migration rationale:</strong> Mongoose schemas enforce integrity; <code>server/seeds/seedData.js</code> migrates employees, items, coupons, customers, sales, returns, and audit logs.</li>
+    <li><strong>Technology stack selection:</strong> Justified in Section 9.</li>
+    <li><strong>Mapping legacy → new:</strong></li>
+</ul>
+<table>
+    <tr><th>Legacy Component</th><th>New Component</th><th>Improvement</th></tr>
+    <tr><td>POS/POR/POH.java</td><td><code>services/transactionService.js</code> + <code>routes/transactionRoutes.js</code></td><td>Template/strategy consolidation; RESTful API</td></tr>
+    <tr><td>Inventory.java (singleton)</td><td><code>services/inventoryService.js</code> + <code>models/Item.js</code></td><td>Mongoose schema, audit logging, stock API</td></tr>
+    <tr><td>EmployeeManagement.java</td><td><code>services/employeeService.js</code> + <code>routes/employeeRoutes.js</code></td><td>CRUD with validation and RBAC</td></tr>
+    <tr><td>Login_Interface.java + POSSystem.java</td><td><code>services/authService.js</code> + React login page</td><td>JWT + bcrypt security</td></tr>
+    <tr><td>.txt data files</td><td>MongoDB collections via <code>seedData.js</code></td><td>Structured, queryable, consistent</td></tr>
+</table>
+
+<h3>C. Refactoring Documentation</h3>
+<p>Each team member performed at least three major refactorings with before/after rationale and quality impact:</p>
+<table>
+    <tr><th>Member</th><th>Refactoring</th><th>Before → After</th><th>Quality Impact</th></tr>
+    <tr><td>Huzaifa Khan (22I-2699)</td><td>Password handling</td><td>Plaintext passwords in txt files → bcrypt hashing via <code>Employee</code> pre-save hook</td><td>Security</td></tr>
+    <tr><td></td><td>Config constants</td><td>Scattered literals (tax/discount) → centralized <code>config/constants.js</code></td><td>Maintainability</td></tr>
+    <tr><td></td><td>Audit logging</td><td>Flat logfile → <code>AuditLog</code> model with auth/inventory events</td><td>Traceability</td></tr>
+    <tr><td>Abdul Ahad (22I-2721)</td><td>Transaction consolidation</td><td>Separate POS/POR/POH flows → unified <code>transactionService</code> with template/strategy</td><td>DRY, extensibility</td></tr>
+    <tr><td></td><td>Inventory service</td><td>Singleton logic in UI classes → <code>inventoryService</code> with Mongoose and audit trail</td><td>Testability</td></tr>
+    <tr><td></td><td>Validation middleware</td><td>UI-side checks only → Express validators in <code>middleware/validationMiddleware.js</code></td><td>Consistency</td></tr>
+    <tr><td>Hamza Farooqi (22I-2615)</td><td>Data migration</td><td>Manual txt usage → automated <code>seedData.js</code> importing employees/items/coupons/customers/sales/returns/logs</td><td>Data integrity</td></tr>
+    <tr><td></td><td>Inventory reconciliation</td><td>No sync after migration → reconcile stock using migrated transactions</td><td>Correctness</td></tr>
+    <tr><td></td><td>API test harness</td><td>No automated checks → smoke + API flow tests with in-memory Mongo</td><td>Reliability</td></tr>
+</table>
+
+<h2>9. Technology Justification</h2>
+
+<table>
+    <tr><th>Choice</th><th>Technology</th><th>Justification</th></tr>
+    <tr>
+        <td><strong>Backend Runtime</strong></td>
+        <td>Node.js</td>
+        <td>
+            <ul>
+                <li>Non-blocking I/O for handling concurrent POS transactions</li>
+                <li>JavaScript ecosystem with extensive package support (npm)</li>
+                <li>Same language (JavaScript) for frontend and backend reduces context switching</li>
+                <li>Excellent MongoDB integration through Mongoose</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Web Framework</strong></td>
+        <td>Express.js</td>
+        <td>
+            <ul>
+                <li>Minimal, unopinionated framework allowing flexible architecture</li>
+                <li>Middleware support for authentication, validation, error handling</li>
+                <li>Well-documented with large community support</li>
+                <li>Easy RESTful API development</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Frontend</strong></td>
+        <td>React.js</td>
+        <td>
+            <ul>
+                <li>Component-based architecture promotes reusability</li>
+                <li>Virtual DOM for efficient UI updates during transactions</li>
+                <li>React Router for single-page application navigation</li>
+                <li>Context API for state management (authentication)</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Database</strong></td>
+        <td>MongoDB</td>
+        <td>
+            <ul>
+                <li>Flexible schema accommodates varying transaction data</li>
+                <li>JSON-native storage matches JavaScript objects</li>
+                <li>Embedded documents for transaction items (performance)</li>
+                <li>Easy horizontal scaling for future growth</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>ODM</strong></td>
+        <td>Mongoose</td>
+        <td>
+            <ul>
+                <li>Schema validation ensures data integrity</li>
+                <li>Middleware (pre/post hooks) for password hashing</li>
+                <li>Population for joining related documents</li>
+                <li>Built-in query helpers and instance methods</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Authentication</strong></td>
+        <td>JWT + bcrypt</td>
+        <td>
+            <ul>
+                <li>Stateless authentication scales better than sessions</li>
+                <li>bcrypt provides secure password hashing with salt</li>
+                <li>Token-based auth works well with React SPA</li>
+                <li>Role-based access control encoded in token</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<div style="page-break-after: always;"></div>
+
+<h2>10. Team Composition & Work Distribution</h2>
+
+<h3>Team</h3>
+<table>
+    <tr><th>Name</th><th>Student ID</th><th>Role/Focus</th></tr>
+    <tr><td>Huzaifa Khan</td><td>22I-2699</td><td>Auth, audit logging, config/constants</td></tr>
+    <tr><td>Abdul Ahad</td><td>22I-2721</td><td>Transaction flows, services, validation</td></tr>
+    <tr><td>Hamza Farooqi</td><td>22I-2615</td><td>Data migration, reconciliation, tests</td></tr>
+</table>
+
+<table>
+    <tr>
+        <th>Phase</th>
+        <th>Huzaifa Khan (22I-2699)</th>
+        <th>Abdul Ahad (22I-2721)</th>
+        <th>Hamza Farooqi (22I-2615)</th>
+    </tr>
+    <tr>
+        <td><strong>1. Inventory Analysis</strong></td>
+        <td>Source code asset catalog</td>
+        <td>Data files analysis</td>
+        <td>Dependency mapping</td>
+    </tr>
+    <tr>
+        <td><strong>2. Document Restructuring</strong></td>
+        <td>Legacy architecture docs</td>
+        <td>Module diagrams</td>
+        <td>Limitations & data smells</td>
+    </tr>
+    <tr>
+        <td><strong>3. Reverse Engineering</strong></td>
+        <td>Auth/session analysis</td>
+        <td>Transaction flow analysis</td>
+        <td>Rental/return flow analysis</td>
+    </tr>
+    <tr>
+        <td><strong>4. Code Restructuring</strong></td>
+        <td>Auth hardening, constants, audit logging</td>
+        <td>Transaction/service consolidation, validation</td>
+        <td>Data migration scripts, reconciliation</td>
+    </tr>
+    <tr>
+        <td><strong>5. Data Restructuring</strong></td>
+        <td>Schema design review</td>
+        <td>Validation rules</td>
+        <td>Seed scripts and verification</td>
+    </tr>
+    <tr>
+        <td><strong>6. Forward Engineering</strong></td>
+        <td>Auth + employee modules</td>
+        <td>Transaction + payment routes/services</td>
+        <td>Rental/returns handling + tests</td>
+    </tr>
+</table>
+
+<h3>Refactoring Summary by Team Member</h3>
+<table>
+    <tr><th>Team Member</th><th>Refactoring</th><th>Quality Impact</th></tr>
+    <tr><td rowspan="3">Member 1</td><td>1.1: Password Hashing</td><td>Security (Critical)</td></tr>
+    <tr><td>1.2: Configuration Constants</td><td>Maintainability</td></tr>
+    <tr><td>1.3: Repository Pattern</td><td>Separation of Concerns</td></tr>
+    <tr><td rowspan="3">Member 2</td><td>2.1: Template Method</td><td>DRY Principle</td></tr>
+    <tr><td>2.2: Strategy Pattern</td><td>Open/Closed Principle</td></tr>
+    <tr><td>2.3: Dependency Injection</td><td>Testability</td></tr>
+    <tr><td rowspan="3">Member 3</td><td>3.1: Date Utilities</td><td>Readability</td></tr>
+    <tr><td>3.2: Data Normalization</td><td>Data Integrity</td></tr>
+    <tr><td>3.3: Validation Service</td><td>Consistency</td></tr>
+</table>
+
+<div style="page-break-after: always;"></div>
+
+<h2>11. Deployment Instructions</h2>
+
+<h3>Prerequisites</h3>
+<ul>
+    <li>Node.js v16 or higher</li>
+    <li>MongoDB v5 or higher (running locally or MongoDB Atlas)</li>
+    <li>npm or yarn package manager</li>
+</ul>
+
+<h3>Installation Steps</h3>
+<ol>
+    <li>
+        <strong>Install server dependencies:</strong>
+        <pre>cd pos-system/server
+npm install</pre>
+    </li>
+    <li>
+        <strong>Install client dependencies:</strong>
+        <pre>cd pos-system/client
+npm install</pre>
+    </li>
+    <li>
+        <strong>Configure environment:</strong>
+        <p>Edit <code>server/.env</code>:</p>
+        <pre>PORT=5000
+MONGODB_URI=mongodb://localhost:27017/pos_system
+JWT_SECRET=your_secure_secret_key
+JWT_EXPIRES_IN=24h</pre>
+    </li>
+    <li>
+        <strong>Migrate legacy data:</strong>
+        <pre>cd server
+npm run seed</pre>
+    </li>
+    <li>
+        <strong>Start the backend server:</strong>
+        <pre>npm run dev</pre>
+    </li>
+    <li>
+        <strong>Start the frontend (new terminal):</strong>
+        <pre>cd client
+npm start</pre>
+    </li>
+</ol>
+
+<h3>Access the Application</h3>
+<ul>
+    <li><strong>Frontend URL:</strong> http://localhost:3000</li>
+    <li><strong>Backend API:</strong> http://localhost:5000/api</li>
+</ul>
+
+<h3>Default Login Credentials</h3>
+<table>
+    <tr><th>Role</th><th>Username</th><th>Password</th></tr>
+    <tr><td>Administrator</td><td>110001</td><td>1</td></tr>
+    <tr><td>Cashier</td><td>110002</td><td>lehigh2016</td></tr>
+</table>
+
+<hr />
+
+<p style="text-align: center; color: #718096; margin-top: 50px;">
+    <em>End of Implementation Plan Document</em>
+</p>
+
+</body>
+</html>

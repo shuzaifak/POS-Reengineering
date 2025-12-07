@@ -1,0 +1,253 @@
+.transaction-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.transaction-header h1 {
+    font-size: 1.5rem;
+}
+
+.customer-phone {
+    margin-left: var(--spacing-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    color: var(--secondary-color);
+}
+
+.transaction-main {
+    flex: 1;
+    padding: var(--spacing-xl);
+}
+
+.transaction-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+}
+
+@media (max-width: 1024px) {
+    .transaction-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.item-selector {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.coupon-section {
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--glass-border);
+}
+
+.coupon-section h3 {
+    margin-bottom: var(--spacing-md);
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+/* Cart styles */
+.cart-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-items {
+    flex: 1;
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.cart-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.item-details {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.item-subtotal {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.cart-item-actions .btn {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    min-width: 32px;
+}
+
+/* Totals */
+.cart-totals {
+    padding-top: var(--spacing-md);
+    border-top: 2px solid var(--glass-border);
+    margin-top: auto;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+    color: var(--text-secondary);
+}
+
+.total-final {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    border-top: 1px solid var(--glass-border);
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-md);
+}
+
+/* Phone Modal */
+.phone-modal {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.phone-modal h2 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.phone-modal p {
+    margin-bottom: var(--spacing-lg);
+}
+
+.phone-modal .form-input {
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Payment Modal */
+.payment-modal {
+    max-width: 450px;
+}
+
+.total-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.payment-btn {
+    padding: var(--spacing-lg);
+    background: var(--bg-tertiary);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.payment-btn:hover {
+    border-color: var(--primary-color);
+}
+
+.payment-btn.active {
+    border-color: var(--primary-color);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.change-display {
+    margin-top: var(--spacing-sm);
+    color: var(--success-color);
+    font-weight: 500;
+}
+
+/* Modal overlay (shared) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal {
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    width: 100%;
+    max-width: 450px;
+    box-shadow: var(--shadow-lg);
+    animation: fadeIn var(--transition-normal);
+}
+
+.modal h3 {
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
